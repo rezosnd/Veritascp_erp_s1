@@ -134,8 +134,8 @@ export default function Sidebar({ isOpen = false, onToggle }: SidebarProps) {
             {!isCollapsed ? (
               <>
                 <div className='text-xl font-bold text-gray-800 flex items-center gap-2'>
-                  <span aria-hidden>🎓</span>
-                  <span>SMS</span>
+                  <img src='https://iili.io/fME9TZX.png' alt='veritasco.tech logo' className='h-8 w-8 object-contain'/>
+                  <span>veritasco.tech</span>
                 </div>
                 <button
                   onClick={toggleSidebar}

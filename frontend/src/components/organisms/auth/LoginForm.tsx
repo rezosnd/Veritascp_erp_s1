@@ -218,17 +218,10 @@ export default function Form({
         {/* Header with Icon and Title */}
         <div className='space-y-10'>
           <div className='flex items-center justify-start space-x-2'>
-            <IconContainer
-              icon={icon}
-              bgColor={iconBgColor}
-              iconColor={iconColor}
-              size={iconSize}
-            />
-            <SectionTitle
-              level={1}
-              text={title}
-              className={`  ${titleClassName}`}
-            />
+            <div className='rounded-lg bg-green-50 w-14 h-14 p-3 flex items-center justify-center flex-shrink-0'>
+              <img src='https://iili.io/fME9TZX.png' alt='Veritasco.tech logo' className='w-8 h-8 object-contain'/>
+            </div>
+            <h1 className='text-[2.7rem] font-semibold leading-[1.3]'>Veritasco.tech</h1>
           </div>
 
           {/* Back Button - conditionally rendered below title */}
