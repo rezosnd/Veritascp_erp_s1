@@ -305,4 +305,7 @@ export const env = {
   get REFRESH_TOKEN_EXPIRES_IN() {
     return getEnvConfig().REFRESH_TOKEN_EXPIRES_IN;
   },
+  get CORS_ORIGINS() {
+    return getEnvConfig().CORS_ORIGINS;
+  },
 };
