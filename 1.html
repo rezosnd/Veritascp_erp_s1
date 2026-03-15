@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veritasco_Technical_Manifest_2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@1&family=Montserrat:wght@300;400;500;600;700;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        :root {
+            --primary-ink: #0f172a;
+            --accent-gold: #947a4d;
+            --soft-gray: #f8fafc;
+            --border-ink: #cbd5e1;
+            --security-red: #b91c1c;
+        }
+
+        body {
+            background-color: #334155;
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 40px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Control Panel */
+        .toolbar {
+            width: 900px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            background: rgba(15, 23, 42, 0.8);
+            padding: 15px 25px;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .demo-link {
+            color: #60a5fa;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .btn-capture {
+            background: var(--accent-gold);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 4px;
+            font-weight: 700;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-capture:hover { filter: brightness(1.2); transform: translateY(-1px); }
+
+        /* The Document Canvas */
+        #master-document {
+            width: 900px;
+            background: white;
+            padding: 80px;
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
+            position: relative;
+            color: var(--primary-ink);
+            overflow: hidden;
+        }
+
+        /* Letterhead */
+        header {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 2px solid var(--primary-ink);
+            padding-bottom: 30px;
+            margin-bottom: 50px;
+        }
+
+        .logo-box img { height: 80px; }
+        .logo-box h2 { font-size: 12px; letter-spacing: 4px; margin-top: 10px; color: var(--accent-gold); }
+
+        .doc-meta { text-align: right; }
+        .doc-meta h1 { font-size: 28px; font-weight: 800; margin: 0; letter-spacing: -1px; }
+        .doc-meta p { font-size: 12px; color: #64748b; margin: 5px 0; font-weight: 600; }
+
+        /* Typography & Structure */
+        h3 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-gold);
+            background: var(--soft-gray);
+            padding: 10px 15px;
+            border-left: 4px solid var(--primary-ink);
+            margin: 40px 0 20px;
+        }
+
+        p, li { font-size: 13.5px; line-height: 1.7; color: #334155; }
+        .code { font-family: 'JetBrains Mono', monospace; background: #fee2e2; color: var(--security-red); padding: 2px 5px; border-radius: 3px; font-weight: 600; }
+
+        /* Tables */
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th { background: #f1f5f9; text-align: left; padding: 12px; font-size: 11px; text-transform: uppercase; border: 1px solid var(--border-ink); }
+        td { padding: 12px; border: 1px solid var(--border-ink); font-size: 13px; }
+
+        /* Grid Layouts */
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .hierarchy-list { list-style: none; padding: 0; }
+        .hierarchy-list li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed var(--border-ink); }
+        .role-val { font-weight: 800; color: var(--accent-gold); }
+
+        /* Decorative Seal */
+        .seal {
+            position: absolute;
+            bottom: 40px;
+            right: 40px;
+            width: 150px;
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        footer {
+            margin-top: 60px;
+            border-top: 1px solid var(--border-ink);
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            color: #94a3b8;
+            font-weight: 600;
+        }
+
+        .highlight-box {
+            background: #f8fafc;
+            border: 1px solid var(--border-ink);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="toolbar">
+        <div class="demo-section">
+            <span style="color:white; font-size: 12px; opacity: 0.7;">LIVE ENVIRONMENT:</span>
+            <a href="https://demo.veritasco.tech" target="_blank" class="demo-link">demo.veritasco.tech</a>
+        </div>
+        <button class="btn-capture" onclick="downloadManifest()">Download Technical Manifest (.PNG)</button>
+    </div>
+
+    <div id="master-document">
+        <header>
+            <div class="logo-box">
+                <img src="https://iili.io/fME9TZX.png" alt="Veritasco Logo">
+                <h2>VERITASCO.TECH</h2>
+            </div>
+            <div class="doc-meta">
+                <h1>SYSTEM SPECIFICATION</h1>
+                <p>CREDENTIALS & ROLE ARCHITECTURE</p>
+                <p>DOCUMENT ID: VTC-SYS-2026-001</p>
+                <p>EFFECTIVE DATE: March 16, 2026</p>
+            </div>
+        </header>
+
+        <section>
+            <h3>I. Primary Access Credentials</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Access Role</th>
+                        <th>Identifier (Email)</th>
+                        <th>Security Key (Password)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><b>Super Administrator</b></td>
+                        <td>superadmin@gmail.com</td>
+                        <td><span class="code">123123123a@A</span></td>
+                    </tr>
+                    <tr>
+                        <td><b>System Administrator</b></td>
+                        <td>admin@gmail.com</td>
+                        <td><span class="code">123123123a@A</span></td>
+                    </tr>
+                    <tr>
+                        <td><b>Dev Admin (Local)</b></td>
+                        <td>admin@schoolsystem.local</td>
+                        <td><span class="code">admin_dev_password</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section>
+            <h3>II. Permission Hierarchy & Scaling</h3>
+            <div class="info-grid">
+                <div>
+                    <ul class="hierarchy-list">
+                        <li><span>SUPER_ADMIN</span> <span class="role-val">100</span></li>
+                        <li><span>ADMIN</span> <span class="role-val">80</span></li>
+                        <li><span>ACCOUNTANT</span> <span class="role-val">60</span></li>
+                        <li><span>TEACHER</span> <span class="role-val">40</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <ul class="hierarchy-list">
+                        <li><span>STAFF</span> <span class="role-val">30</span></li>
+                        <li><span>PARENT</span> <span class="role-val">20</span></li>
+                        <li><span>STUDENT</span> <span class="role-val">10</span></li>
+                    </ul>
+                </div>
+            </div>
+            <p style="margin-top:15px; font-style: italic; color: #64748b;">Note: Inheritance logic allows higher-tier roles to execute any action permitted to roles with lower index values.</p>
+        </section>
+
+        <section>
+            <h3>III. Functional Scopes by Role</h3>
+            <div class="info-grid">
+                <div class="content-box">
+                    <p><b>SUPER_ADMIN:</b> Absolute system sovereignty. Master control over Administrative account lifecycle, global permission overrides, and role-mapping configurations.</p>
+                </div>
+                <div class="content-box">
+                    <p><b>ADMIN:</b> Operational management. Oversight of all staff and students. Full access to academic grading modules, result publishing, and institutional configuration.</p>
+                </div>
+                <div class="content-box">
+                    <p><b>ACCOUNTANT:</b> Specialized financial access. Management of fee structures, scholarship disbursement, and fiscal auditing.</p>
+                </div>
+                <div class="content-box">
+                    <p><b>TEACHER:</b> Targeted academic access. Restricted to assigned classes and subjects. Mandatory change-logging for all grading modifications.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h3>IV. Security & Protection Protocols</h3>
+            <div class="highlight-box">
+                <p><b>Endpoint Protection:</b> Access is governed via <code>@Roles</code>, <code>@MinRole</code>, and fine-grained <code>@Permissions</code> decorators. The <b>SUPER_ADMIN</b> role acts as a root user, bypassing all logic checks for emergency recovery and system auditing.</p>
+                <p><b>Data Integrity:</b> Grading operations require per-subject validation. Systemic data protection includes <b>Soft Deletes</b>, <b>Modification History</b>, and exhaustive <b>IP/User-Agent logging</b> for every write operation.</p>
+            </div>
+        </section>
+
+        <section>
+            <h3>V. Technical Source References</h3>
+            <div style="font-family: 'JetBrains Mono'; font-size: 11px; color: #475569;">
+                • core/user-roles.enum.ts<br>
+                • decorators/roles.decorator.ts<br>
+                • grid-grading-system.md<br>
+                • ECOSYSTEM_INTEGRATION_GUIDE.md
+            </div>
+        </section>
+
+        <img src="https://iili.io/fME9TZX.png" class="seal" alt="Seal">
+
+        <footer>
+            <span>VERITASCO.TECH • INTERNAL SPECIFICATION</span>
+            <span>RESTRICTED ACCESS</span>
+            <span>PAGE 01 / 01</span>
+        </footer>
+    </div>
+
+    <script>
+        function downloadManifest() {
+            const btn = document.querySelector('.btn-capture');
+            const doc = document.querySelector("#master-document");
+            btn.innerText = "GENERATING HIGH-RES IMAGE...";
+            
+            html2canvas(doc, {
+                scale: 3, // Ultra high resolution for printing/sharing
+                useCORS: true,
+                logging: false,
+                backgroundColor: "#ffffff"
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'Veritasco_System_Capabilities_2026.png';
+                link.href = canvas.toDataURL("image/png");
+                link.click();
+                btn.innerText = "Download Technical Manifest (.PNG)";
+            });
+        }
+    </script>
+</body>
+</html>
