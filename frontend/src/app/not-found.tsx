@@ -1,4 +1,3 @@
-// Custom 404 page for Next.js App Router
 export default function NotFound() {
   return (
     <div style={{ padding: 40, textAlign: 'center' }}>
@@ -8,6 +7,15 @@ export default function NotFound() {
   );
 }
 schoolapp@ip-172-31-15-30:~$ cd ~/schoolmanagementsystem
+// Custom 404 page for Next.js App Router
+export default function NotFound() {
+  return (
+    <div style={{ padding: 40, textAlign: 'center' }}>
+      <h1>404 - Page Not Found</h1>
+      <p>The page you are looking for does not exist.</p>
+    </div>
+  );
+}
 schoolapp@ip-172-31-15-30:~/schoolmanagementsystem$ cd frontend
 NEXT_TELEMETRY_DISABLED=1 NODE_OPTIONS="--max-old-space-size=1536" npx next build --no-lint
  ⚠ Linting is disabled.
