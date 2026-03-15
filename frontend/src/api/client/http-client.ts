@@ -28,7 +28,9 @@ export interface HttpClientConfig {
 }
 
 const DEFAULT_CONFIG: HttpClientConfig = {
-  baseURL: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000',
+  baseURL:
+    process.env.NEXT_PUBLIC_API_URL ||
+    (process.env.NODE_ENV === 'production' ? '' : 'http://localhost:8080'),
   timeout: 10000, // 10 seconds
   retries: 3,
   retryDelay: 1000, // 1 second
