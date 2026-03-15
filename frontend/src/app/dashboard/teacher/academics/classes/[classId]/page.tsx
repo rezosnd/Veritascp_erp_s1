@@ -88,7 +88,8 @@ export default function ClassDetailPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const classId = params.classId as string;
+  const classIdParam = params?.classId;
+  const classId = Array.isArray(classIdParam) ? classIdParam[0] : classIdParam || '';
 
   const loadClassDetails = useCallback(async () => {
     if (!user?.id || !classId) {

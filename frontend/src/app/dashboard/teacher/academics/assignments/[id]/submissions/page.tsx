@@ -38,7 +38,10 @@ interface ProcessedSubmission {
 
 export default function AssignmentSubmissionsPage() {
   const params = useParams();
-  const assignmentId = params?.id as string;
+  const assignmentIdParam = params?.id;
+  const assignmentId = Array.isArray(assignmentIdParam)
+    ? assignmentIdParam[0]
+    : assignmentIdParam || '';
 
   // State management
   const [assignment, setAssignment] = useState<AssignmentResponse | null>(null);

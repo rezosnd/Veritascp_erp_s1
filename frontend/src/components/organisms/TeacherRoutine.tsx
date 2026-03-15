@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState, useEffect, useCallback } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Clock, User, BookOpen, AlertCircle } from 'lucide-react';
@@ -96,7 +98,7 @@ const getPeriodStatus = (
 const TeacherRoutine = () => {
   const { user, isLoading: authLoading } = useAuth();
   const searchParams = useSearchParams();
-  const dayParam = searchParams.get('day');
+  const dayParam = searchParams?.get('day');
   const daysLower = days.map(d => d.toLowerCase());
   let defaultIndex = 0;
   if (dayParam) {

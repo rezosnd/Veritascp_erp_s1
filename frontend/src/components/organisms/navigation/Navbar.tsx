@@ -1,3 +1,5 @@
+'use client';
+
 import { Bell, Menu, Search } from 'lucide-react';
 import * as Icons from 'lucide-react';
 import { useState, useEffect } from 'react';
@@ -19,6 +21,7 @@ export default function Navbar({ onMenuClick, onSearchClick }: NavbarProps) {
   >([]);
   const [showDropdown, setShowDropdown] = useState(false);
   const pathname = usePathname();
+  const currentPath = pathname || '';
   // Schedule store for dynamic dashboard content
   const scheduleStore = useScheduleStore();
 
@@ -29,14 +32,16 @@ export default function Navbar({ onMenuClick, onSearchClick }: NavbarProps) {
     '/dashboard/student',
     '/dashboard/parent',
   ];
-  const showSearchBar = dashboardPaths.includes(pathname);
+  const showSearchBar = dashboardPaths.includes(currentPath);
 
   // Determine dashboard type from pathname
   let dashboardType: 'Superadmin' | 'teacher' | 'student' | 'parent' =
     'Superadmin';
-  if (pathname.startsWith('/dashboard/teacher')) dashboardType = 'teacher';
-  else if (pathname.startsWith('/dashboard/student')) dashboardType = 'student';
-  else if (pathname.startsWith('/dashboard/parent')) dashboardType = 'parent';
+  if (currentPath.startsWith('/dashboard/teacher')) dashboardType = 'teacher';
+  else if (currentPath.startsWith('/dashboard/student'))
+    dashboardType = 'student';
+  else if (currentPath.startsWith('/dashboard/parent'))
+    dashboardType = 'parent';
 
   // Helper: get dashboard page/component titles, descriptions, stat/section labels, and dynamic content
   function getDashboardContent(

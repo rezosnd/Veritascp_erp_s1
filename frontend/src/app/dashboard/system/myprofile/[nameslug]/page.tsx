@@ -17,7 +17,10 @@ import { PageLoader } from '@/components/atoms/loading';
 const MyAccountPage = () => {
   const params = useParams();
   const { user } = useAuth();
-  const userId = params?.nameslug as string;
+  const nameslugParam = params?.nameslug;
+  const userId = Array.isArray(nameslugParam)
+    ? nameslugParam[0]
+    : nameslugParam || '';
   const [loading, setLoading] = useState(true);
   const profileRef = useRef<any>(null);
   const [editing, setEditing] = useState(false);

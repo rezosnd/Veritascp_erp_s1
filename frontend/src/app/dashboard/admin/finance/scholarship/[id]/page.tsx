@@ -62,7 +62,10 @@ interface ScholarshipAssignment {
 export default function ScholarshipDetailsPage() {
   const params = useParams();
   const router = useRouter();
-  const scholarshipId = params.id as string;
+  const scholarshipIdParam = params?.id;
+  const scholarshipId = Array.isArray(scholarshipIdParam)
+    ? scholarshipIdParam[0]
+    : scholarshipIdParam || '';
 
   // State
   const [scholarship, setScholarship] = useState<ScholarshipDetails | null>(

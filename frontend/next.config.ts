@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import path from 'path';
 
 // Add rewrite to proxy frontend relative /api calls to backend service to avoid 404.
 // Keeps existing relative fetches (e.g. /api/v1/fees/...) working without code changes.
@@ -9,6 +10,7 @@ const nextConfig: NextConfig = {
   typescript: {
     ignoreBuildErrors: false,
   },
+  outputFileTracingRoot: path.join(__dirname, '..'),
   // Production optimizations
   output: 'standalone',
   compress: true,
@@ -91,6 +93,16 @@ const nextConfig: NextConfig = {
         ],
       },
     ];
+  },
+  webpack: config => {
+    config.resolve = config.resolve || {};
+    config.resolve.alias = {
+      ...(config.resolve.alias || {}),
+      react: path.resolve(__dirname, 'node_modules/react'),
+      'react-dom': path.resolve(__dirname, 'node_modules/react-dom'),
+    };
+
+    return config;
   },
 };
 

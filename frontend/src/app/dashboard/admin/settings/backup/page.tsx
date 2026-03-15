@@ -23,7 +23,7 @@ export default function BackupRecoveryPage() {
   const [resetModal, setResetModal] = useState(false);
   const [resetting, setResetting] = useState(false);
   const searchParams = useSearchParams();
-  const isEmbedded = searchParams.get('embedded') === 'true';
+  const isEmbedded = searchParams?.get('embedded') === 'true';
 
   const breadcrumbs = [
     { label: 'Settings', href: '/dashboard/admin/settings' },

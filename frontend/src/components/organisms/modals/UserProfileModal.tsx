@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useRef, useState } from 'react';
 import { useAuth } from '@/hooks/useAuth';
 import Avatar from '@/components/atoms/display/Avatar';

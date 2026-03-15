@@ -7,12 +7,12 @@ import { PageLoader } from '@/components/atoms/loading';
 
 export default function ParentAssignmentsPage() {
   const searchParams = useSearchParams();
-  const initialFilter = searchParams.get('filter') || 'all';
+  const initialFilter = searchParams?.get('filter') || 'all';
   const [statusFilter, setStatusFilter] = useState(initialFilter);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const filter = searchParams.get('filter');
+    const filter = searchParams?.get('filter');
     setStatusFilter(filter ? filter : 'all');
   }, [searchParams]);
 

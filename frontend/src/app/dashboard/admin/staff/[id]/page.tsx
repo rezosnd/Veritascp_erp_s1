@@ -24,7 +24,8 @@ import { formatDate } from '@/utils/formatters';
 const StaffProfilePage = () => {
   const params = useParams();
   const router = useRouter();
-  const staffId = params.id as string;
+  const staffIdParam = params?.id;
+  const staffId = Array.isArray(staffIdParam) ? staffIdParam[0] : staffIdParam || '';
   const [staff, setStaff] = useState<any>(null);
   const [salaryHistory, setSalaryHistory] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);

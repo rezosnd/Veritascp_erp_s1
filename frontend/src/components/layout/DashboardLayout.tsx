@@ -15,14 +15,15 @@ function AuthenticatedLayout({ children }: { children: React.ReactNode }) {
   const [isMobile, setIsMobile] = useState(false);
 
   const pathname = usePathname();
+  const currentPath = pathname || '';
 
   // Hide search bar on admin, teacher, parent, student, and staff pages
   const hideSearchBar =
-    pathname.startsWith('/dashboard/admin/teachers') ||
-    pathname.startsWith('/dashboard/admin/students') ||
-    pathname.startsWith('/dashboard/admin/parents') ||
-    pathname.startsWith('/dashboard/admin/staff') ||
-    pathname.startsWith('/dashboard/system/myprofile');
+    currentPath.startsWith('/dashboard/admin/teachers') ||
+    currentPath.startsWith('/dashboard/admin/students') ||
+    currentPath.startsWith('/dashboard/admin/parents') ||
+    currentPath.startsWith('/dashboard/admin/staff') ||
+    currentPath.startsWith('/dashboard/system/myprofile');
 
   // Track if we're on mobile
   useEffect(() => {
