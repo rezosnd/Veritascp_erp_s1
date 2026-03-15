@@ -6,17 +6,25 @@ import * as cookieParser from 'cookie-parser';
 import { ZodValidationPipe } from 'nestjs-zod';
 import { Express } from 'express';
 import { join } from 'path';
+import { env } from './shared/config/env.validation';
 export async function createApp() {
   const app = await NestFactory.create(AppModule);
 
+  const corsOrigins = env.CORS_ORIGINS
+    ? env.CORS_ORIGINS.split(',').map(origin => origin.trim()).filter(Boolean)
+    : [
+        'http://localhost:3000',
+        'http://localhost:3001',
+        'http://127.0.0.1:3000',
+        'http://127.0.0.1:3001',
+        'https://demo.veritasco.tech',
+        'https://demo.veritasco.tech:3000',
+        'https://demo.veritasco.tech:8080',
+      ];
+
   // ✅ Enable CORS for frontend communication
   app.enableCors({
-    origin: [
-      'http://localhost:3000', // Next.js default port
-      'http://localhost:3001', // Alternative frontend port
-      'http://127.0.0.1:3000', // Alternative localhost format
-      'http://127.0.0.1:3001', // Alternative localhost format
-    ],
+    origin: corsOrigins,
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
     allowedHeaders: [
       'Content-Type',
