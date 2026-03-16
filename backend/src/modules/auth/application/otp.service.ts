@@ -141,6 +141,9 @@ export class OtpService {
   /**
    * Verify OTP and return reset token
    */
+    // ZeptoMail SMTP integration
+    import * as nodemailer from 'nodemailer';
+    import * as process from 'process';
   async verifyOtp(
     identifier: string,
     otp: string,
@@ -209,14 +212,40 @@ export class OtpService {
         createdAt: otpRecord.createdAt,
       });
     }
+    // Send OTP via email if requested
+    if (deliveryMethod === 'email') {
+      const transport = nodemailer.createTransport({
+        host: process.env.ZEPTOMAIL_SMTP_HOST || 'smtp.zeptomail.in',
+        port: Number(process.env.ZEPTOMAIL_SMTP_PORT) || 587,
+        auth: {
+          user: process.env.ZEPTOMAIL_SMTP_USER || 'emailapikey',
+          pass: process.env.ZEPTOMAIL_SMTP_PASS || '',
+        },
+      });
 
-    if (!otpRecord) {
-      await this.auditService.record({
-        action: 'PASSWORD_RESET_OTP_VERIFY',
-        status: 'FAIL',
-        module: 'AUTH',
-        userId: undefined,
-        ipAddress: ip,
+      const mailOptions = {
+        from: 'otp@veritasco.tech',
+        to: identifier,
+        subject: 'Your OTP for Password Reset',
+        html: `<p>Hello ${user.fullName},</p><p>Your OTP is: <b>${otp}</b></p><p>This OTP will expire at ${expiresAt.toLocaleString()}.</p>`,
+      };
+
+      try {
+        await transport.sendMail(mailOptions);
+        console.log('Successfully sent OTP email to', identifier);
+      } catch (error) {
+        console.error('Failed to send OTP email:', error);
+      }
+    } else {
+      // Log OTP for development/SMS
+      console.log('🔐 PASSWORD RESET OTP GENERATED:');
+      console.log('═'.repeat(50));
+      console.log(`📧 User: ${user.fullName} (${identifier})`);
+      console.log(`🔑 OTP: ${otp}`);
+      console.log(`⏰ Expires: ${expiresAt.toLocaleString()}`);
+      console.log(`📱 Method: ${deliveryMethod}`);
+      console.log('═'.repeat(50));
+    }
         userAgent,
         details: { identifier, reason: 'OTP not found or expired' },
       });
@@ -228,10 +257,10 @@ export class OtpService {
 
     // Check attempt limit
     if (otpRecord.attempts >= otpRecord.maxAttempts) {
-      await this.auditService.record({
-        action: 'PASSWORD_RESET_OTP_VERIFY',
-        status: 'FAIL',
-        module: 'AUTH',
+    return {
+      message: `OTP sent to your ${deliveryMethod === 'email' ? 'email' : 'phone'}.`,
+      success: true,
+    };
         userId: otpRecord.userId,
         ipAddress: ip,
         userAgent,
