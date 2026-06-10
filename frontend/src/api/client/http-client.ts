@@ -180,7 +180,8 @@ export class HttpClient {
       ? url
       : `${this.config.baseURL}/${url}`
           .replace(/\/+/g, '/')
-          .replace('http:/', 'http://');
+          .replace('http:/', 'http://')
+          .replace('https:/', 'https://');
 
     // Debug log for requests in development
     // if (process.env.NODE_ENV === 'development') {
